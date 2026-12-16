@@ -62,5 +62,9 @@ jobs:
 | `sarif_file` | `""` | Pro: Path to write SARIF 2.1.0 output |
 | `ignore_paths` | `""` | Comma-separated path substrings to skip |
 
+## Companion IDE Extension
+Want real-time `.env` secret masking inside your editor during Zoom/Meet screen shares too?
+👉 **[EnvGuard for VS Code](https://marketplace.visualstudio.com/items?itemName=ahguldas.envguard-secret-masker)** • **[EnvGuard for Cursor / Windsurf (Open VSX)](https://open-vsx.org/extension/ahguldas/envguard-secret-masker)**
+
 ## Privacy & Security
 Runs **100% locally inside your own GitHub Actions runner**. Your source code and secrets are never uploaded to any third-party server.
