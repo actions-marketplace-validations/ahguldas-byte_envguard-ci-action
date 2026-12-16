@@ -1,5 +1,5 @@
 name: 'EnvGuard CI — PR Secret Leak Blocker & .env Guard'
-description: 'Block leaked API keys, Stripe/AWS/OpenAI tokens, DB passwords & committed .env files directly in Pull Requests in <1s. Free for public repos.'
+description: 'Block leaked API keys, Stripe/AWS/OpenAI tokens, DB URLs & committed .env files in PRs under 1s.'
 author: 'Ahmet Guldas'
 branding:
   icon: 'shield'
