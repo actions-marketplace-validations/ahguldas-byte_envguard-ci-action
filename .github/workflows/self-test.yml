@@ -1,0 +1,19 @@
+name: EnvGuard CI Self-Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Unit Tests
+        run: node tests/test_action.mjs
+      - name: Run EnvGuard CI on Self
+        uses: ./
+        with:
+          fail_on_leak: 'true'
+          ignore_paths: 'tests/'

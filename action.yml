@@ -1,0 +1,52 @@
+name: 'EnvGuard CI — PR Secret Leak Blocker & .env Guard'
+description: 'Block leaked API keys, Stripe/AWS/OpenAI tokens, DB passwords & committed .env files directly in Pull Requests in <1s. Free for public repos.'
+author: 'Ahmet Guldas'
+branding:
+  icon: 'shield'
+  color: 'green'
+
+inputs:
+  path:
+    description: 'Directory to scan relative to workspace root'
+    required: false
+    default: '.'
+  fail_on_leak:
+    description: 'Fail the workflow check if secrets or committed .env files are found (true/false)'
+    required: false
+    default: 'true'
+  scan_diff_only:
+    description: 'Scan only files changed in the PR/commit when git diff is available (true/false)'
+    required: false
+    default: 'false'
+  github_token:
+    description: 'Optional GITHUB_TOKEN to post/update a clean security summary comment on Pull Requests'
+    required: false
+    default: ''
+  license_key:
+    description: 'Optional EnvGuard CI Pro ($19/mo Polar.sh) license key for unlimited private repos, custom regex rules, and SARIF output'
+    required: false
+    default: ''
+  custom_patterns:
+    description: 'Pro: Comma-separated custom regex patterns to flag (e.g. MYCORP_[A-Z0-9]{20})'
+    required: false
+    default: ''
+  sarif_file:
+    description: 'Pro: Output path for SARIF 2.1.0 report (e.g. envguard.sarif) for GitHub Code Scanning'
+    required: false
+    default: ''
+  ignore_paths:
+    description: 'Comma-separated path substrings to ignore in addition to defaults'
+    required: false
+    default: ''
+
+outputs:
+  findings_count:
+    description: 'Total number of secret leaks and .env issues detected'
+  files_scanned:
+    description: 'Total number of files scanned'
+  status:
+    description: 'pass or fail'
+
+runs:
+  using: 'node20'
+  main: 'src/index.js'
