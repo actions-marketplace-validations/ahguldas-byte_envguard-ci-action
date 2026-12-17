@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: ahguldas-byte/envguard-ci-action@v1.0.0
+      - uses: ahguldas-byte/envguard-ci-action@v1.0.1
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           fail_on_leak: 'true'
